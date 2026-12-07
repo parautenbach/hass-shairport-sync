@@ -69,7 +69,8 @@ mqtt =
 
 ## Compatibility
 
-Version 1.6.0 requires Home Assistant Core 2026.11.0 or newer.
+Version 1.6.0 requires Home Assistant Core 2026.11.0 or newer. It imports players set up in
+YAML into the UI and deprecates YAML setup (see [YAML (deprecated)](#yaml-deprecated)).
 
 ### Version 1.5.0
 
