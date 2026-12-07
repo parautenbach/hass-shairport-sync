@@ -9,10 +9,7 @@ from collections.abc import Callable
 from typing import cast
 
 import probatio
-
-# MediaPlayerDeviceClass is defined here before HA 2026.10. Since then it lives in
-# media_player.const and is re-exported here, but not declared public (for mypy).
-from homeassistant.components.media_player import (  # type: ignore[attr-defined]
+from homeassistant.components.media_player import (
     PLATFORM_SCHEMA,
     MediaPlayerDeviceClass,
     MediaPlayerEntity,
@@ -26,11 +23,13 @@ from homeassistant.components.mqtt import async_publish, async_subscribe
 from homeassistant.components.mqtt.const import CONF_TOPIC
 from homeassistant.components.mqtt.models import ReceiveMessage
 from homeassistant.components.mqtt.util import valid_publish_topic
-from homeassistant.config_entries import ConfigEntry
+from homeassistant.config_entries import SOURCE_IMPORT, ConfigEntry
 from homeassistant.const import CONF_NAME
 from homeassistant.core import CALLBACK_TYPE, HomeAssistant, callback
+from homeassistant.data_entry_flow import FlowResultType
 from homeassistant.helpers import config_validation as cv
-from homeassistant.helpers.device_registry import DeviceInfo
+from homeassistant.helpers import issue_registry as ir
+from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
 from homeassistant.helpers.entity_platform import (
     AddConfigEntryEntitiesCallback,
     AddEntitiesCallback,
@@ -75,17 +74,56 @@ async def async_setup_platform(
     async_add_entities: AddEntitiesCallback,
     discovery_info: DiscoveryInfoType | None = None,
 ) -> None:
-    """Set up the MQTT media players."""
+    """Import a player configured in YAML into a config entry.
+
+    Entities set up from YAML have no config entry, so Home Assistant won't
+    link them to a device. The config entry's player reuses the unique ID, so
+    the entity ID and history carry over.
+    """
     _LOGGER.debug(config)
 
-    async_add_entities(
-        [
-            ShairportSyncMediaPlayer(
-                hass,
-                config[CONF_NAME],
-                config[CONF_TOPIC],
-            )
-        ]
+    result = await hass.config_entries.flow.async_init(
+        DOMAIN,
+        context={"source": SOURCE_IMPORT},
+        data={CONF_NAME: config[CONF_NAME], CONF_TOPIC: config[CONF_TOPIC]},
+    )
+
+    # An already configured topic was imported on an earlier start
+    imported = result["type"] is FlowResultType.CREATE_ENTRY or (
+        result["type"] is FlowResultType.ABORT
+        and result["reason"] == "already_configured"
+    )
+    if imported:
+        ir.async_create_issue(
+            hass,
+            DOMAIN,
+            "deprecated_yaml",
+            breaks_in_ha_version="2027.8.0",
+            is_fixable=False,
+            is_persistent=False,
+            severity=ir.IssueSeverity.WARNING,
+            translation_key="deprecated_yaml",
+        )
+        return
+
+    _LOGGER.error(
+        "Could not import the YAML configuration for topic %s: %s",
+        config[CONF_TOPIC],
+        result.get("reason"),
+    )
+    ir.async_create_issue(
+        hass,
+        DOMAIN,
+        f"deprecated_yaml_import_failed_{config[CONF_TOPIC]}",
+        breaks_in_ha_version="2027.8.0",
+        is_fixable=False,
+        is_persistent=False,
+        severity=ir.IssueSeverity.ERROR,
+        translation_key="deprecated_yaml_import_failed",
+        translation_placeholders={
+            "topic": config[CONF_TOPIC],
+            "reason": str(result.get("reason")),
+        },
     )
 
 
@@ -281,6 +319,8 @@ class ShairportSyncMediaPlayer(MediaPlayerEntity):
             identifiers={(DOMAIN, self._base_topic)},
             name=self.name,
             manufacturer="mikebrady",
+            # A Shairport Sync instance, whatever hardware it runs on
+            entry_type=DeviceEntryType.SERVICE,
         )
 
     @property
