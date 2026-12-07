@@ -1,7 +1,13 @@
 ## v1.6.0
 ### Compatibility
 - Requires Home Assistant 2026.11.0 or newer
+### Deprecations
+- YAML setup (`platform: shairport_sync`) is deprecated. Players configured in YAML are imported
+  into config entries on startup, keeping their entity IDs, and a repair asks you to remove the
+  YAML. Home Assistant 2027.8 stops linking entities without a config entry to a device.
 ### Improvements
+- Players are shown as services instead of devices, since each is a Shairport Sync instance
+  rather than the hardware it runs on.
 - Unit tests use Home Assistant's own pytest-homeassistant package instead of
   pytest-homeassistant-custom-component
 

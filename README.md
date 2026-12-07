@@ -37,10 +37,13 @@ installation. Create the `custom_components` directory if it doesn't exist.
 ### GUI
 Click the `Add Integration` button and search for "Shairport". Enter a friendly name, and the MQTT topic when prompted.
 
-### YAML
-Add the following to your `configuration.yaml`'s `media_player` section
-replacing `your/mqtt/topic` with what's in your `shairport-sync.conf` and restart
-Home Assistant:
+### YAML (deprecated)
+Setting up a player in YAML is deprecated. Home Assistant 2027.8 stops linking
+entities without a config entry to a device, so on startup each
+`platform: shairport_sync` player is imported into a config entry (as if added
+from the UI) and a repair asks you to remove the YAML. The entity ID and its
+history carry over. After the import, remove entries like this from your
+`media_player` configuration and restart Home Assistant:
 
 ```yaml
   - platform: shairport_sync

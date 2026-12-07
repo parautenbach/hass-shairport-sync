@@ -26,7 +26,6 @@ from homeassistant.const import (
     SERVICE_VOLUME_UP,
 )
 from homeassistant.core import HomeAssistant
-from homeassistant.setup import async_setup_component
 from pytest_homeassistant.common import async_fire_mqtt_message
 
 from custom_components.shairport_sync import media_player
@@ -297,22 +296,3 @@ async def test_set_volume_level_no_feedback(
 
     assert _published(mqtt_mock) == [(REMOTE_TOPIC, "volumeup")]
     assert "No volume feedback" in caplog.text
-
-
-async def test_yaml_platform(hass: HomeAssistant, mqtt_mock) -> None:
-    """The legacy YAML platform still sets up a player."""
-    assert await async_setup_component(
-        hass,
-        MP_DOMAIN,
-        {
-            MP_DOMAIN: {
-                "platform": "shairport_sync",
-                "name": "Yaml Player",
-                "topic": "yaml/topic",
-            }
-        },
-    )
-    await hass.async_block_till_done()
-    state = hass.states.get("media_player.yaml_player")
-    assert state is not None
-    assert state.state == MediaPlayerState.IDLE

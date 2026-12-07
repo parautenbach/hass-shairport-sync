@@ -11,7 +11,8 @@
       }
     },
     "abort":{
-      "already_configured": "O equipamento com este tópico já se encontra configurado."
+      "already_configured": "O equipamento com este tópico já se encontra configurado.",
+      "invalid_subscribe_topic": "Tópico invalido."
     },
     "error":{
       "invalid_subscribe_topic": "Tópico invalido."

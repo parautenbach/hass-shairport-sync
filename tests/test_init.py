@@ -27,6 +27,7 @@ async def test_setup_and_unload(hass: HomeAssistant, setup_integration) -> None:
     )
     assert device is not None
     assert device.manufacturer == "mikebrady"
+    assert device.entry_type is dr.DeviceEntryType.SERVICE
     assert entity.device_id == device.id
 
     assert await hass.config_entries.async_unload(entry.entry_id)
