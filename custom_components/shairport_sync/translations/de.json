@@ -1,0 +1,20 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Konfiguration",
+        "description": "Gib die Daten deines Geräts ein.",
+        "data": {
+          "name": "Name",
+          "topic": "MQTT-Topic"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Ein Gerät mit diesem Topic ist bereits eingerichtet."
+    },
+    "error": {
+      "invalid_subscribe_topic": "Ungültiges Topic für das Abonnement."
+    }
+  }
+}
