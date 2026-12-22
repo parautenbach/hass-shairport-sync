@@ -11,7 +11,8 @@
       }
     },
     "abort":{
-      "already_configured": "Urządzenie z tym tematem zostało już skonfigurowane."
+      "already_configured": "Urządzenie z tym tematem zostało już skonfigurowane.",
+      "invalid_subscribe_topic": "Nieprawidłowy temat."
     },
     "error":{
       "invalid_subscribe_topic": "Nieprawidłowy temat."

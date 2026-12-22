@@ -11,10 +11,21 @@
       }
     },
     "abort":{
-      "already_configured": "A device with this topic has already been configured."
+      "already_configured": "A device with this topic has already been configured.",
+      "invalid_subscribe_topic": "Invalid subscribe topic."
     },
     "error":{
       "invalid_subscribe_topic": "Invalid subscribe topic."
+    }
+  },
+  "issues": {
+    "deprecated_yaml": {
+      "title": "The Shairport Sync YAML configuration is being removed",
+      "description": "Configuring Shairport Sync players with `platform: shairport_sync` under `media_player` in YAML is being removed.\n\nYour existing YAML configuration has been imported into the UI automatically, keeping the same entity IDs.\n\nRemove the `shairport_sync` platform entries from your `media_player` configuration and restart Home Assistant to fix this issue."
+    },
+    "deprecated_yaml_import_failed": {
+      "title": "The Shairport Sync YAML configuration could not be imported",
+      "description": "Configuring Shairport Sync players with `platform: shairport_sync` under `media_player` in YAML is being removed, but the player with topic `{topic}` could not be imported into the UI ({reason}).\n\nFix the topic, or remove the YAML entry and add the player under **Settings > Devices & services**, then restart Home Assistant."
     }
   }
 }
