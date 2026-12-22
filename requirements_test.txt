@@ -6,6 +6,10 @@ pytest-homeassistant==2026.11.1
 # pytest-homeassistant (outside its bluetooth extra) installs it. Keep in sync
 # with the hassio manifest of the pinned HA release.
 aiohasupervisor==0.8.1
+# Home Assistant only requires habluetooth>=4.0, but pytest-homeassistant's
+# bluetooth fixture patches habluetooth.util.recover_adapter, which 10.0 removed.
+# Keep in sync with package_constraints.txt of the pinned HA release.
+habluetooth==7.1.2
 pytest-cov
 mypy
 black
