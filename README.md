@@ -72,6 +72,9 @@ mqtt =
 Version 1.6.0 requires Home Assistant Core 2026.11.0 or newer. It imports players set up in
 YAML into the UI and deprecates YAML setup (see [YAML (deprecated)](#yaml-deprecated)).
 
+The current version of this integration has been tested against Shairport Sync 3.3.7rc1 and
+Home Assistant Core 2026.12.2.
+
 ### Version 1.5.0
 
 This version requires Home Assistant Core 2026.9.0 or newer, and has been tested against Shairport Sync 5.6.2 and Home Assistant Core 2026.10.4.

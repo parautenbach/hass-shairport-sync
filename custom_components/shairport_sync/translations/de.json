@@ -11,7 +11,8 @@
       }
     },
     "abort": {
-      "already_configured": "Ein Gerät mit diesem Topic ist bereits eingerichtet."
+      "already_configured": "Ein Gerät mit diesem Topic ist bereits eingerichtet.",
+      "invalid_subscribe_topic": "Ungültiges Topic für das Abonnement."
     },
     "error": {
       "invalid_subscribe_topic": "Ungültiges Topic für das Abonnement."

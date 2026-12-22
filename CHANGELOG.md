@@ -5,6 +5,8 @@
 - YAML setup (`platform: shairport_sync`) is deprecated. Players configured in YAML are imported
   into config entries on startup, keeping their entity IDs, and a repair asks you to remove the
   YAML. Home Assistant 2027.8 stops linking entities without a config entry to a device.
+### New
+- German translation for config flow (thanks [lejacobdev](https://github.com/lejacobdev)).
 ### Improvements
 - Players are shown as services instead of devices, since each is a Shairport Sync instance
   rather than the hardware it runs on.
