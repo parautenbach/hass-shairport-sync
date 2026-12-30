@@ -12,10 +12,10 @@
     },
     "abort": {
       "already_configured": "O equipamento com este tópico já se encontra configurado.",
-      "invalid_subscribe_topic": "Tópico invalido."
+      "invalid_subscribe_topic": "Tópico inválido."
     },
     "error": {
-      "invalid_subscribe_topic": "Tópico invalido."
+      "invalid_subscribe_topic": "Tópico inválido."
     }
   },
   "issues": {
