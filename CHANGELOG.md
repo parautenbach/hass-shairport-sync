@@ -1,3 +1,8 @@
+## v1.6.1
+### Improvements
+- Complete the European Portuguese translation, adding the YAML deprecation repairs (thanks
+  Guilherme Pintão).
+
 ## v1.6.0
 ### Compatibility
 - Requires Home Assistant 2026.11.0 or newer
