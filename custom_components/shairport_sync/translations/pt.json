@@ -10,12 +10,22 @@
         }
       }
     },
-    "abort":{
+    "abort": {
       "already_configured": "O equipamento com este tópico já se encontra configurado.",
       "invalid_subscribe_topic": "Tópico invalido."
     },
-    "error":{
+    "error": {
       "invalid_subscribe_topic": "Tópico invalido."
+    }
+  },
+  "issues": {
+    "deprecated_yaml": {
+      "title": "A configuração YAML do Shairport Sync vai ser removida",
+      "description": "A configuração de leitores Shairport Sync com `platform: shairport_sync` em `media_player` no YAML vai ser removida.\n\nA tua configuração YAML existente foi importada automaticamente para a interface, mantendo os mesmos IDs de entidade.\n\nRemove as entradas da plataforma `shairport_sync` da tua configuração `media_player` e reinicia o Home Assistant para resolver este problema."
+    },
+    "deprecated_yaml_import_failed": {
+      "title": "Não foi possível importar a configuração YAML do Shairport Sync",
+      "description": "A configuração de leitores Shairport Sync com `platform: shairport_sync` em `media_player` no YAML vai ser removida, mas não foi possível importar para a interface o leitor com o tópico `{topic}` ({reason}).\n\nCorrige o tópico, ou remove a entrada YAML e adiciona o leitor em **Configuração > Dispositivos e serviços**, e depois reinicia o Home Assistant."
     }
   }
 }
